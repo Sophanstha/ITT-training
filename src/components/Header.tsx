@@ -92,18 +92,18 @@ export default function Header() {
 
   return (
     <>
-      <div id="top" className="bg-navy px-4 py-2.5 text-center">
-        <p className="font-serif text-[15px] tracking-[1px] text-cream md:text-[18px]" style={{ fontWeight: 400 }}>
+      <div id="top" className="bg-deep px-4 py-2.5 text-center">
+        <p className="font-serif text-[15px] tracking-[1px] text-paper md:text-[18px]" style={{ fontWeight: 400 }}>
           <span className="font-semibold">NEW</span> {site.announcement}
         </p>
       </div>
 
       <div className="hidden justify-end gap-3 px-[3vw] lg:flex">
         <a href={telHref(site.phones.salon)} className="label bg-white px-4 py-3 text-[13px]">
-          Book a service: <span className="text-rust">{formatPhone(site.phones.salon)}</span>
+          Book a service: <span className="text-orchid">{formatPhone(site.phones.salon)}</span>
         </a>
         <a href={telHref(site.phones.admissions)} className="label bg-white px-4 py-3 text-[13px]">
-          Student admissions: <span className="text-rust">{formatPhone(site.phones.admissions)}</span>
+          Student admissions: <span className="text-orchid">{formatPhone(site.phones.admissions)}</span>
         </a>
         <span className="flex items-center gap-1 px-2 text-[12px]">
           <a href={site.social.facebook} target="_blank" rel="noreferrer">
@@ -123,12 +123,12 @@ export default function Header() {
         <nav className="flex items-center gap-5 md:gap-8">
           <div className="hidden items-center gap-8 md:flex">
             {nav.map((item) => (
-              <ScrollLink key={item.href} href={item.href} className="label text-[15px] text-black">
+              <ScrollLink key={item.href} href={item.href} className="label text-[15px] text-ink">
                 {item.label}
               </ScrollLink>
             ))}
           </div>
-          <ScrollLink href="#request-info" className="btn btn-peach hidden sm:inline-flex">
+          <ScrollLink href="#request-info" className="btn btn-plum hidden sm:inline-flex">
             Request info
           </ScrollLink>
           <MenuButton open={open} onClick={() => setOpen(true)} />
@@ -157,13 +157,13 @@ export default function Header() {
             <br className="hidden md:block" /> with us.
           </h2>
           <div className="flex flex-wrap gap-3 md:max-w-[460px] md:justify-end">
-            <ScrollLink href="#request-info" onNavigate={close} className="btn btn-slate">
+            <ScrollLink href="#request-info" onNavigate={close} className="btn btn-outline">
               Apply now
             </ScrollLink>
-            <ScrollLink href="#request-info" onNavigate={close} className="btn btn-peach">
+            <ScrollLink href="#request-info" onNavigate={close} className="btn btn-plum">
               Request info
             </ScrollLink>
-            <a href={telHref(site.phones.salon)} className="btn bg-[#ecc9ad] text-black hover:bg-black hover:text-white">
+            <a href={telHref(site.phones.salon)} className="btn btn-pale">
               Book a service
             </a>
           </div>
@@ -172,19 +172,19 @@ export default function Header() {
         <div className="label mt-8 space-y-2 text-[13px]">
           <p>
             Student admissions:{" "}
-            <a href={telHref(site.phones.admissions)} className="text-rust">
+            <a href={telHref(site.phones.admissions)} className="text-orchid">
               {formatPhone(site.phones.admissions)}
             </a>
           </p>
           <p>
             Book a service:{" "}
-            <a href={telHref(site.phones.salon)} className="text-rust">
+            <a href={telHref(site.phones.salon)} className="text-orchid">
               {formatPhone(site.phones.salon)}
             </a>
           </p>
         </div>
 
-        <hr className="my-10 border-black/40" />
+        <hr className="my-10 border-line" />
 
         <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
           {menuColumns.map((col) => (
@@ -193,7 +193,7 @@ export default function Header() {
               <ul className="mt-5 space-y-2">
                 {col.links.map((l) => (
                   <li key={l.label}>
-                    <ScrollLink href={l.href} onNavigate={close} className="text-[14px] text-black/80">
+                    <ScrollLink href={l.href} onNavigate={close} className="text-[14px] text-muted">
                       {l.label}
                     </ScrollLink>
                   </li>

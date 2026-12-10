@@ -58,7 +58,7 @@ export default function VideoBand() {
   };
 
   return (
-    <section ref={root} className="relative h-[60vh] min-h-[400px] overflow-hidden bg-black md:h-[750px]">
+    <section ref={root} className="relative h-[60vh] min-h-[400px] overflow-hidden bg-deep md:h-[750px]">
       {frames.map((f, i) => (
         <div key={f.src} data-frame className="absolute inset-0" style={{ opacity: i === 0 ? 1 : 0 }}>
           <Image src={f.src} alt={f.alt} fill sizes="100vw" className="object-cover" />
@@ -69,7 +69,7 @@ export default function VideoBand() {
         type="button"
         onClick={toggle}
         aria-label={playing ? "Pause slideshow" : "Play slideshow"}
-        className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-black transition-opacity duration-100 hover:opacity-50"
+        className="absolute left-1/2 top-1/2 grid size-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/80 text-ink transition-opacity duration-100 hover:opacity-50"
       >
         {playing ? (
           <svg viewBox="0 0 24 24" className="size-6 fill-current" aria-hidden>
@@ -87,7 +87,7 @@ export default function VideoBand() {
         href={site.social.facebookReels}
         target="_blank"
         rel="noreferrer"
-        className="label absolute bottom-6 left-6 bg-cream/90 px-4 py-3 text-[12px] transition-opacity duration-100 hover:opacity-50"
+        className="label absolute bottom-6 left-6 bg-paper/90 px-4 py-3 text-[12px] transition-opacity duration-100 hover:opacity-50"
       >
         Watch our reels
       </a>

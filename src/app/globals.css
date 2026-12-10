@@ -1,23 +1,35 @@
 @import "tailwindcss";
 
-/* Palette taken from the reference design */
+/* Palette from the New ITC preview (new-itc-preview.html) */
 :root {
-  --cream: #f7f0e8;
-  --sand: #ded5cc;
-  --navy: #3f4960;
-  --peach: #daa47c;
-  --rust: #b65d2f;
-  --slate: #a0aab2;
-  --ink: #000000;
+  --font-ui: var(--font-sans-dm);
+  --font-body: var(--font-sans-dm);
+  --paper: #fffdf9;
+  --pale: #f3e9ee;
+  --blush-bg: #f1e5ec;
+  --sand: #eee7e0;
+  --deep: #422039;
+  --plum: #592648;
+  --plum-dark: #3b1830;
+  --orchid: #99437f;
+  --blush: #e6c2d9;
+  --line: #d9cfd3;
+  --muted: #5d5158;
+  --ink: #261e25;
 }
 
 @theme inline {
-  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-pale: var(--pale);
+  --color-blush-bg: var(--blush-bg);
   --color-sand: var(--sand);
-  --color-navy: var(--navy);
-  --color-peach: var(--peach);
-  --color-rust: var(--rust);
-  --color-slate: var(--slate);
+  --color-deep: var(--deep);
+  --color-plum: var(--plum);
+  --color-plum-dark: var(--plum-dark);
+  --color-orchid: var(--orchid);
+  --color-blush: var(--blush);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
   --color-ink: var(--ink);
   --font-serif: var(--font-display);
   --font-sans: var(--font-body);
@@ -25,11 +37,11 @@
 }
 
 html {
-  background: var(--cream);
+  background: var(--paper);
 }
 
 body {
-  background: var(--cream);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body), sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -64,14 +76,22 @@ html.lenis body {
 }
 
 @layer components {
-/* Display serif: light weight, high-contrast optical size, italic accents */
+/* Display serif (STIX Two Text): tight tracking, plum italic accents, as in the preview */
 .font-serif {
-  font-variation-settings: "opsz" 72;
-  font-weight: 300;
+  font-weight: 400;
+  letter-spacing: -0.035em;
 }
 .font-serif em,
 .font-serif i {
   font-style: italic;
+  color: var(--plum);
+}
+.on-dark .font-serif em {
+  color: var(--blush);
+}
+:focus-visible {
+  outline: 3px solid #a24290;
+  outline-offset: 4px;
 }
 
 /* Small uppercase UI text (nav, buttons, labels) */
@@ -87,37 +107,45 @@ html.lenis body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.75rem 1.4rem;
+  padding: 13px 21px;
+  border: 1px solid var(--plum);
   font-size: 14px;
+  font-weight: 600;
   line-height: 18px;
   letter-spacing: 1px;
   text-transform: uppercase;
   transition:
     background-color 0.2s ease-out,
-    color 0.2s ease-out;
+    color 0.2s ease-out,
+    border-color 0.2s ease-out;
 }
-.btn-peach {
-  background: var(--peach);
-  color: #000;
-}
-.btn-peach:hover {
-  background: #000;
+/* Solid plum button */
+.btn-plum {
+  background: var(--plum);
   color: #fff;
 }
-.btn-slate {
-  background: var(--slate);
-  color: #000;
+.btn-plum:hover {
+  background: var(--plum-dark);
+  border-color: var(--plum-dark);
 }
-.btn-slate:hover {
-  background: #000;
+/* Outline plum button, fills on hover */
+.btn-outline {
+  background: transparent;
+  color: var(--plum);
+}
+.btn-outline:hover {
+  background: var(--plum);
   color: #fff;
 }
-.btn-light {
-  background: var(--cream);
-  color: #000;
+/* Pale button for secondary actions */
+.btn-pale {
+  background: var(--pale);
+  border-color: var(--pale);
+  color: var(--plum);
 }
-.btn-light:hover {
-  background: #000;
+.btn-pale:hover {
+  background: var(--plum);
+  border-color: var(--plum);
   color: #fff;
 }
 
@@ -138,7 +166,7 @@ html.lenis body {
   width: 100%;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid #000;
+  border-bottom: 1px solid #ad9da7;
   padding: 8px 0;
   font-family: var(--font-display), serif;
   font-style: italic;
@@ -148,10 +176,10 @@ html.lenis body {
   appearance: none;
 }
 .field::placeholder {
-  color: rgba(0, 0, 0, 0.45);
+  color: rgba(93, 81, 88, 0.7);
 }
 .field:focus {
-  border-bottom-color: var(--rust);
+  border-bottom-color: var(--plum);
 }
 
 }

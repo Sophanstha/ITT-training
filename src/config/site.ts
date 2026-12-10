@@ -179,6 +179,7 @@ export const images = {
   courseNails: "/images/course-nails.webp",
   courseHair: "/images/course-hair.webp",
   courseManicure: "/images/course-manicure.webp",
+  salonServices: "/images/salon-services.webp",
 };
 
 export const gallery = [

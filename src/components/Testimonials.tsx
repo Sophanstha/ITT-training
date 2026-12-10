@@ -32,7 +32,7 @@ export default function Testimonials() {
   const go = (dir: 1 | -1) => setIndex((i) => Math.min(count - 1, Math.max(0, i + dir)));
 
   return (
-    <section id="reviews" className="bg-peach px-[3vw] py-24 md:py-28">
+    <section id="reviews" className="on-dark bg-deep px-[3vw] py-24 text-white md:py-28">
       <h2 data-fade className="text-center font-serif text-[26px] italic md:text-[30px]">
         Our Students And Alumni Say It All
       </h2>
@@ -51,7 +51,7 @@ export default function Testimonials() {
                 <div className="mx-auto max-w-[880px] text-center">
                   <blockquote className="font-serif text-[26px] leading-[1.3] md:text-[36px]">“{t.quote}”</blockquote>
                   <p className="label mt-8 text-[14px] font-semibold">{t.name}</p>
-                  <p className="label mt-3 text-[11px] text-black/70">{t.role} – New ITC Training Center</p>
+                  <p className="label mt-3 text-[11px] text-blush">{t.role} – New ITC Training Center</p>
                 </div>
               </div>
             ))}
@@ -84,8 +84,8 @@ export default function Testimonials() {
             aria-label={`Show review ${i + 1}`}
             aria-current={i === index}
             onClick={() => setIndex(i)}
-            className={`size-2 rounded-full border border-black transition-colors duration-100 ease-out ${
-              i === index ? "bg-black" : "bg-transparent"
+            className={`size-2 rounded-full border border-white transition-colors duration-100 ease-out ${
+              i === index ? "bg-white" : "bg-transparent"
             }`}
           />
         ))}

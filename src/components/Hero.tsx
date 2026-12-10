@@ -22,12 +22,12 @@ export default function Hero() {
               </span>
             </span>
           </h1>
-          <p className="mt-7 max-w-md text-[16px] leading-relaxed text-black/75">
+          <p className="mt-7 max-w-md text-[16px] leading-relaxed text-muted">
             Professional beauty training in Gongabu, Kathmandu: hair, makeup, nails, lashes and colour,
             taught hands-on by experienced trainers.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
-            <ScrollLink href="#courses" className="btn btn-slate">
+            <ScrollLink href="#courses" className="btn btn-outline">
               Find a course
             </ScrollLink>
           </div>

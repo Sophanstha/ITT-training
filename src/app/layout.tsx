@@ -1,27 +1,18 @@
 import type { Metadata } from "next";
-import { Libre_Franklin, Newsreader, Outfit } from "next/font/google";
+import { DM_Sans, STIX_Two_Text } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import { site } from "@/config/site";
 
-// Free stand-ins for the reference site's Adobe fonts:
-// Kepler Std Display -> Newsreader (display optical size, light + italic)
-// Sofia Pro          -> Outfit (geometric UI labels and buttons)
-// Benton Sans        -> Libre Franklin (body copy)
-const display = Newsreader({
+// Fonts from the New ITC preview: STIX Two Text for display, DM Sans for everything else.
+const display = STIX_Two_Text({
   variable: "--font-display",
   subsets: ["latin"],
   style: ["normal", "italic"],
-  axes: ["opsz"],
 });
 
-const ui = Outfit({
-  variable: "--font-ui",
-  subsets: ["latin"],
-});
-
-const body = Libre_Franklin({
-  variable: "--font-body",
+const sans = DM_Sans({
+  variable: "--font-sans-dm",
   subsets: ["latin"],
 });
 
@@ -33,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${ui.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
       <body>
         <SmoothScroll>{children}</SmoothScroll>
       </body>

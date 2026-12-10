@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "itt-site",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["C:/Users/user/Desktop/ITT/node_modules/next/dist/bin/next", "dev", "C:/Users/user/Desktop/ITT", "-p", "3107"],
+      "cwd": "C:/Users/user/Desktop/ITT",
+      "port": 3107
+    }
+  ]
+}

@@ -27,14 +27,14 @@ export default function Logo({
       <span className="flex flex-col leading-none">
         <span
           className={`font-serif text-[30px] tracking-tight md:text-[38px] ${
-            light ? "text-white" : "text-black"
+            light ? "text-white" : "text-ink"
           }`}
         >
-          New ITC<span className="text-peach">.</span>
+          New ITC<span className={light ? "text-blush" : "text-plum"}>.</span>
         </span>
         <span
           className={`label mt-1 text-[10px] tracking-[2px] md:text-[11px] ${
-            light ? "text-white/80" : "text-black"
+            light ? "text-white/80" : "text-ink"
           }`}
         >
           Training Center

@@ -14,7 +14,7 @@ const quickLinks = [
 ];
 
 function Social() {
-  const cls = "size-5 fill-current transition-colors hover:fill-peach";
+  const cls = "size-5 fill-current transition-colors hover:fill-blush";
   return (
     <div className="flex items-center justify-center gap-5">
       <a href={site.social.facebook} target="_blank" rel="noreferrer" aria-label="Facebook">
@@ -39,14 +39,14 @@ function Social() {
 export default function Footer() {
   const lenis = useLenis();
   return (
-    <footer id="contact" className="bg-black text-white">
+    <footer id="contact" className="on-dark bg-ink text-white">
       <div className="grid border-b border-white/30 md:grid-cols-3">
         <div className="border-b border-white/30 px-8 py-14 text-center md:border-b-0 md:border-r">
           <p className="label text-[12px] font-semibold">Quick links</p>
           <ul className="mt-6 space-y-2">
             {quickLinks.map((l) => (
               <li key={l.href}>
-                <ScrollLink href={l.href} className="label text-[13px] hover:text-peach">
+                <ScrollLink href={l.href} className="label text-[13px] hover:text-blush">
                   {l.label}
                 </ScrollLink>
               </li>
@@ -62,11 +62,11 @@ export default function Footer() {
         <div className="px-8 py-14 text-center">
           <p className="label text-[12px] font-semibold">Get in touch</p>
           <p className="label mt-6 text-[12px]">Student admissions:</p>
-          <a href={telHref(site.phones.admissions)} className="mt-2 block text-[14px] text-peach underline">
+          <a href={telHref(site.phones.admissions)} className="mt-2 block text-[14px] text-blush underline">
             {formatPhone(site.phones.admissions)}
           </a>
           <p className="label mt-6 text-[12px]">Book a service:</p>
-          <a href={telHref(site.phones.salon)} className="mt-2 block text-[14px] text-peach underline">
+          <a href={telHref(site.phones.salon)} className="mt-2 block text-[14px] text-blush underline">
             {formatPhone(site.phones.salon)}
           </a>
           <a href={`mailto:${site.email}`} className="mt-6 block text-[14px] underline">

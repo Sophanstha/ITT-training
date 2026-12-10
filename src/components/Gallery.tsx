@@ -81,7 +81,7 @@ export default function Gallery() {
                 </span>
               )}
               {/* Hover mask, as on the reference strip */}
-              <span className="absolute inset-0 grid place-items-center bg-black/40 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100">
+              <span className="absolute inset-0 grid place-items-center bg-deep/50 opacity-0 transition-opacity duration-500 ease-out group-hover:opacity-100">
                 <svg viewBox="0 0 24 24" className="size-7 fill-white" aria-hidden>
                   <path d="M14 8V6c0-.9.6-1 1-1h2V1h-3c-3.3 0-4 2.4-4 4v3H8v4h2v11h4V12h3l.5-4H14z" />
                 </svg>
@@ -95,7 +95,7 @@ export default function Gallery() {
           aria-label="Previous photos"
           onClick={() => go(-1)}
           disabled={index === 0}
-          className="absolute left-0 top-1/2 z-10 grid h-12 w-9 -translate-y-1/2 place-items-center text-3xl text-white opacity-70 transition-colors duration-300 hover:bg-black/60 hover:opacity-100 disabled:hidden"
+          className="absolute left-0 top-1/2 z-10 grid h-12 w-9 -translate-y-1/2 place-items-center text-3xl text-white opacity-70 transition-colors duration-300 hover:bg-ink/30 hover:opacity-100 disabled:hidden"
         >
           ‹
         </button>
@@ -104,7 +104,7 @@ export default function Gallery() {
           aria-label="Next photos"
           onClick={() => go(1)}
           disabled={index >= maxIndex}
-          className="absolute right-0 top-1/2 z-10 grid h-12 w-9 -translate-y-1/2 place-items-center text-3xl text-white opacity-70 transition-colors duration-300 hover:bg-black/60 hover:opacity-100 disabled:hidden"
+          className="absolute right-0 top-1/2 z-10 grid h-12 w-9 -translate-y-1/2 place-items-center text-3xl text-white opacity-70 transition-colors duration-300 hover:bg-ink/30 hover:opacity-100 disabled:hidden"
         >
           ›
         </button>
@@ -115,7 +115,7 @@ export default function Gallery() {
           href={site.social.facebook}
           target="_blank"
           rel="noreferrer"
-          className="flex items-center gap-2 rounded bg-black px-3 py-1.5 text-[12px] text-white transition-shadow duration-300 hover:shadow-[inset_0_0_20px_20px_rgba(255,255,255,0.2)]"
+          className="flex items-center gap-2 rounded bg-plum px-3 py-1.5 text-[12px] text-white transition-shadow duration-300 hover:shadow-[inset_0_0_20px_20px_rgba(255,255,255,0.2)]"
         >
           <svg viewBox="0 0 24 24" className="size-3.5 fill-current" aria-hidden>
             <path d="M14 8V6c0-.9.6-1 1-1h2V1h-3c-3.3 0-4 2.4-4 4v3H8v4h2v11h4V12h3l.5-4H14z" />

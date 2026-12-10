@@ -10,7 +10,7 @@ function Field({ label, required, children }: { label: string; required?: boolea
     <label className="block">
       <span className="text-[14px] uppercase">
         {label}
-        {required && <span className="text-rust">*</span>}
+        {required && <span className="text-orchid">*</span>}
       </span>
       {children}
     </label>
@@ -90,7 +90,7 @@ export default function RequestInfo() {
               <input name="message" className="field" placeholder="Anything you'd like to ask?" />
             </Field>
           </div>
-          <p className="text-[12px] leading-relaxed text-black/70 md:col-span-3">
+          <p className="text-[12px] leading-relaxed text-muted md:col-span-3">
             Sending opens WhatsApp with your details filled in, ready to send to our admissions team. You
             can also call us on{" "}
             <a className="underline" href={`tel:+977${site.phones.admissions}`}>
@@ -99,11 +99,11 @@ export default function RequestInfo() {
             .
           </p>
           <div className="flex flex-col items-center gap-3 md:col-span-3">
-            <button type="submit" className="btn btn-slate">
+            <button type="submit" className="btn btn-outline">
               Request more info
             </button>
             {sent && (
-              <p role="status" className="text-sm text-rust">
+              <p role="status" className="text-sm text-orchid">
                 WhatsApp opened in a new tab. Press send there to reach us.
               </p>
             )}

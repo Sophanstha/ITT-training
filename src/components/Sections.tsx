@@ -15,7 +15,7 @@ import {
 
 /* ---------- More than a beauty school ---------- */
 function FeatureIcon({ name }: { name: string }) {
-  const common = "size-5 fill-black";
+  const common = "size-5 fill-plum";
   switch (name) {
     case "badge":
       return (
@@ -80,7 +80,7 @@ export function WhyUs() {
             <div key={f.title}>
               <FeatureIcon name={f.icon} />
               <h3 className="label mt-5 text-[15px]">{f.title}</h3>
-              <p className="mt-5 text-[15px] leading-[1.6] text-black/85">{f.body}</p>
+              <p className="mt-5 text-[15px] leading-[1.6] text-muted">{f.body}</p>
             </div>
           ))}
         </div>
@@ -118,7 +118,7 @@ export function Courses() {
         <ul data-fade className="self-center">
           {courses.map((c) => (
             <li key={c} className="relative">
-              <span className="absolute inset-x-0 top-0 h-px origin-left bg-black/70" />
+              <span className="absolute inset-x-0 top-0 h-px origin-left bg-ink/30" />
               <ScrollLink
                 href="#request-info"
                 className="label group flex items-center justify-between py-[14px] text-[14px]"
@@ -131,8 +131,8 @@ export function Courses() {
             </li>
           ))}
           <li className="relative">
-            <span className="absolute inset-x-0 top-0 h-px origin-left bg-black/70" />
-            <span className="absolute inset-x-0 bottom-0 h-px origin-left bg-black/70" />
+            <span className="absolute inset-x-0 top-0 h-px origin-left bg-ink/30" />
+            <span className="absolute inset-x-0 bottom-0 h-px origin-left bg-ink/30" />
             <ScrollLink
               href="#request-info"
               className="label group flex items-center justify-between py-[14px] text-[14px]"
@@ -162,12 +162,12 @@ export function Career() {
         <div data-fade>
           <h3 className="label text-center text-[16px] font-semibold">From class to career</h3>
           <ol className="relative mx-auto mt-10 max-w-[260px]">
-            <span className="absolute left-[11px] top-2 bottom-2 w-px origin-top bg-black" />
+            <span className="absolute left-[11px] top-2 bottom-2 w-px origin-top bg-ink" />
             {learningPath.map((step, i) => (
               <li key={step} className="relative flex items-center gap-5 py-3">
                 <span
-                  className={`relative z-10 grid size-[23px] shrink-0 place-items-center rounded-full border border-black text-[11px] ${
-                    i === learningPath.length - 1 ? "bg-peach" : "bg-cream"
+                  className={`relative z-10 grid size-[23px] shrink-0 place-items-center rounded-full border border-ink text-[11px] ${
+                    i === learningPath.length - 1 ? "border-plum bg-plum text-white" : "bg-paper"
                   }`}
                 >
                   {i + 1}
@@ -184,17 +184,17 @@ export function Career() {
           <ul className="mx-auto mt-10 max-w-[300px] space-y-3">
             {careers.map((c, i) => (
               <li key={c} className="relative">
-                <span className="label relative z-10 flex items-center justify-between px-3 py-2 text-[12px]">
+                <span className={`label relative z-10 flex items-center justify-between px-3 py-2 text-[12px] ${i === careers.length - 1 ? "text-white" : ""}`}>
                   {c}
                 </span>
                 <span
-                  className={`absolute inset-y-0 left-0 origin-left border border-black ${i === careers.length - 1 ? "bg-peach" : "bg-transparent"}`}
+                  className={`absolute inset-y-0 left-0 origin-left border ${i === careers.length - 1 ? "border-plum bg-plum" : "border-ink bg-transparent"}`}
                   style={{ width: `${100 - i * 7}%` }}
                 />
               </li>
             ))}
           </ul>
-          <p className="mx-auto mt-6 max-w-[300px] text-[12px] text-black/70">
+          <p className="mx-auto mt-6 max-w-[300px] text-[12px] text-muted">
             Every course ends with a New ITC certificate and job guarantee support.
           </p>
         </div>
@@ -203,13 +203,13 @@ export function Career() {
         <div data-fade>
           <h3 className="label text-center text-[16px] font-semibold">Why choose New ITC</h3>
           <div className="relative mx-auto mt-8 aspect-square w-full max-w-[300px]">
-            <div className="absolute inset-[18%] rounded-full border border-black">
+            <div className="absolute inset-[18%] rounded-full border border-ink">
               {reasons.map((_, i) => {
                 const a = (i / reasons.length) * Math.PI * 2 - Math.PI / 2;
                 return (
                   <span
                     key={i}
-                    className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-peach"
+                    className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-plum"
                     style={{ left: `${50 + 50 * Math.cos(a)}%`, top: `${50 + 50 * Math.sin(a)}%` }}
                   />
                 );
@@ -242,11 +242,11 @@ export function Services() {
   return (
     <section id="services" className="px-[3vw] py-24 md:py-32">
       <div className="grid items-center gap-14 md:grid-cols-[1fr_1fr]">
-        <div className="relative aspect-[4/5] overflow-hidden md:max-w-[520px]">
+        <div className="relative aspect-[2/3] overflow-hidden md:max-w-[480px]">
           <div className="absolute inset-0">
             <Image
-              src={images.holiFour}
-              alt="New ITC salon with its blue panelled wall and chandelier"
+              src={images.salonServices}
+              alt="Salon services: facials, hair styling, manicures and nail care"
               fill
               sizes="(min-width: 768px) 40vw, 94vw"
               className="object-cover"
@@ -254,7 +254,7 @@ export function Services() {
           </div>
         </div>
         <div>
-          <p data-fade className="label text-[13px] text-rust">
+          <p data-fade className="label text-[13px] text-orchid">
             Salon + training centre
           </p>
           <h2 data-fade className="mt-4 font-serif text-[42px] leading-[1.1] md:text-[56px]">
@@ -267,19 +267,19 @@ export function Services() {
               </span>
             </span>
           </h2>
-          <p data-fade className="mt-6 max-w-md text-[15px] leading-relaxed text-black/80">
+          <p data-fade className="mt-6 max-w-md text-[15px] leading-relaxed text-muted">
             New ITC is a training centre and a working salon. Students learn in a real salon setting, and you
             can book these services with our team:
           </p>
           <ul data-fade className="mt-8 max-w-md">
             {salonServices.map((s) => (
               <li key={s} className="relative py-3 font-serif text-[22px] italic">
-                <span className="absolute inset-x-0 bottom-0 h-px origin-left bg-black/60" />
+                <span className="absolute inset-x-0 bottom-0 h-px origin-left bg-ink/30" />
                 {s}
               </li>
             ))}
           </ul>
-          <a data-fade href={telHref(site.phones.salon)} className="btn btn-peach mt-10">
+          <a data-fade href={telHref(site.phones.salon)} className="btn btn-plum mt-10">
             Call {formatPhone(site.phones.salon)}
           </a>
         </div>
@@ -302,7 +302,7 @@ export function Closing() {
       <p data-fade className="mx-auto mt-5 max-w-lg text-[15px]">
         Admission open. A free 1-day workshop is included with every admission. Seats are limited.
       </p>
-      <ScrollLink href="#request-info" className="btn btn-peach mt-9">
+      <ScrollLink href="#request-info" className="btn btn-plum mt-9">
         Request info
       </ScrollLink>
     </section>
